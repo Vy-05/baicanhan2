@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Thêm sách mới</h2>
+  <form method="post" action="{{ url_for('add') }}">
+    <div class="row">
+      <div><label for="title">Tên sách</label><input id="title" name="title" required></div>
+      <div><label for="author">Tác giả</label><input id="author" name="author" required></div>
+      <div><label for="year">Năm xuất bản</label><input id="year" name="year" inputmode="numeric"></div>
+    </div>
+    <label for="note">Ghi chú</label>
+    <textarea id="note" name="note" rows="2"></textarea>
+    <p><button type="submit">Thêm sách</button></p>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Danh sách sách ({{ books|length }})</h2>
+  {% if books %}
+  <table>
+    <thead><tr><th>ID</th><th>Tên sách</th><th>Tác giả</th><th>Năm</th><th>Ghi chú</th><th>Thao tác</th></tr></thead>
+    <tbody>
+    {% for b in books %}
+      <tr>
+        <td>{{ b.id }}</td><td>{{ b.title }}</td><td>{{ b.author }}</td>
+        <td>{{ b.year or '' }}</td><td>{{ b.note or '' }}</td>
+        <td class="actions">
+          <a class="btn btn-light" href="{{ url_for('edit', book_id=b.id) }}">Sửa</a>
+          <form method="post" action="{{ url_for('delete', book_id=b.id) }}"
+                onsubmit="return confirm('Xóa sách «{{ b.title|e }}»?');">
+            <button class="btn-danger" type="submit">Xóa</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">Tủ sách đang trống. Thêm cuốn đầu tiên ở form phía trên.</p>
+  {% endif %}
+</section>
+{% endblock %}

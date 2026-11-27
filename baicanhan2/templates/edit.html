@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sửa sách{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Sửa sách #{{ book.id }}</h2>
+  <form method="post">
+    <div class="row">
+      <div><label for="title">Tên sách</label><input id="title" name="title" value="{{ book.title }}" required></div>
+      <div><label for="author">Tác giả</label><input id="author" name="author" value="{{ book.author }}" required></div>
+      <div><label for="year">Năm xuất bản</label><input id="year" name="year" value="{{ book.year or '' }}"></div>
+    </div>
+    <label for="note">Ghi chú</label>
+    <textarea id="note" name="note" rows="3">{{ book.note or '' }}</textarea>
+    <p><button type="submit">Lưu thay đổi</button>
+       <a class="btn btn-light" href="{{ url_for('index') }}">Hủy</a></p>
+  </form>
+</section>
+{% endblock %}
